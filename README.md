@@ -15,7 +15,6 @@ shared media, settings and appearance. All data is local and fictional. There is
 ```bash
 git clone https://github.com/Bassam-helal/TelegramClone-Bassam-.git
 cd TelegramClone-Bassam-
-cd TelegramClone
 npm install
 npx expo start
 ```
