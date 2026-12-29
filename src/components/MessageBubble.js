@@ -27,24 +27,25 @@ export default function MessageBubble({ msg, isGroup }) {
       )}
       <View
         style={{
-          maxWidth: '78%',
-          paddingHorizontal: 10,
-          paddingTop: 6,
-          paddingBottom: 4,
+          maxWidth: '80%',
+          paddingHorizontal: 12,
+          paddingTop: 7,
+          paddingBottom: 5,
           backgroundColor: out ? c.bubbleOut : c.bubbleIn,
-          borderRadius: 16,
-          borderBottomRightRadius: out ? 4 : 16,
-          borderBottomLeftRadius: out ? 16 : 4,
+          borderRadius: 18,
+          borderBottomRightRadius: out ? 5 : 18,
+          borderBottomLeftRadius: out ? 18 : 5,
+          elevation: out ? 0 : 1,
         }}
       >
         {showSender && (
-          <Text style={{ color: sender.color, fontWeight: '700', fontSize: fs(14), marginBottom: 2 }}>{sender.name}</Text>
+          <Text style={{ color: sender.color, fontWeight: '600', fontSize: fs(14), marginBottom: 1 }}>{sender.name}</Text>
         )}
-        <Text style={{ color: c.text, fontSize: fs(16) }}>{msg.text}</Text>
-        <View style={{ flexDirection: 'row', alignSelf: 'flex-end', alignItems: 'center', marginTop: 2 }}>
-          <Text style={{ fontSize: fs(11), color: c.meta }}>{msg.time}</Text>
+        <Text style={{ color: c.text, fontSize: fs(16), lineHeight: fs(22) }}>{msg.text}</Text>
+        <View style={{ flexDirection: 'row', alignSelf: 'flex-end', alignItems: 'center', marginTop: 3 }}>
+          <Text style={{ fontSize: fs(11.5), color: c.meta }}>{msg.time}</Text>
           {out && (
-            <Ionicons name={msg.read ? 'checkmark-done' : 'checkmark'} size={fs(15)} color={c.tick} style={{ marginLeft: 3 }} />
+            <Ionicons name={msg.read ? 'checkmark-done' : 'checkmark'} size={fs(16)} color={c.tick} style={{ marginLeft: 4 }} />
           )}
         </View>
       </View>
